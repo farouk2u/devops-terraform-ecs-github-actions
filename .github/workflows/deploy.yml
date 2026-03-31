@@ -4,9 +4,9 @@ on:
   push:
     branches:
       - main
+      
+  workflow_dispatch:
 
-  workflow_dispatch:  
-    
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -28,11 +28,11 @@ jobs:
 
       - name: Build Docker Image
         run: |
-          docker build -t nestjs-health ./app
+          docker build -t nestjs-app ./app
 
       - name: Tag Image
         run: |
-          docker tag nestjs-health:latest ${{ steps.login-ecr.outputs.registry }}/nestjs-app:latest
+          docker tag nestjs-app:latest ${{ steps.login-ecr.outputs.registry }}/nestjs-app:latest
 
       - name: Push Image
         run: |
