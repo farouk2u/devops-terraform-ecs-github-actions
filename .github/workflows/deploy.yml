@@ -23,6 +23,17 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ${{ secrets.AWS_REGION }}
 
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Init
+        run: terraform init
+        working-directory: terraform
+
+      - name: Terraform Apply
+        run: terraform apply -auto-approve -var="image_url=${{ steps.login-ecr.outputs.registry }}/nestjs-app:latest"
+        working-directory: terraform
+        
       - name: Login to ECR
         id: login-ecr
         uses: aws-actions/amazon-ecr-login@v2
@@ -38,14 +49,3 @@ jobs:
       - name: Push Image
         run: |
           docker push ${{ steps.login-ecr.outputs.registry }}/nestjs-app:latest
-
-      - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
-
-      - name: Terraform Init
-        run: terraform init
-        working-directory: terraform
-
-      - name: Terraform Apply
-        run: terraform apply -auto-approve -var="image_url=${{ steps.login-ecr.outputs.registry }}/nestjs-app:latest"
-        working-directory: terraform
