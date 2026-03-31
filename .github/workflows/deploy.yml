@@ -28,7 +28,7 @@ jobs:
 
       - name: Build Docker Image
         run: |
-          docker build -t nestjs-app ./app
+          docker build -t nestjs-app .
 
       - name: Tag Image
         run: |
