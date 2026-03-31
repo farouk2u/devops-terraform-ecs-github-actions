@@ -1,0 +1,50 @@
+name: Deploy to ECS
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:  
+    
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Configure AWS
+        uses: aws-actions/configure-aws-credentials@v3
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Login to ECR
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build Docker Image
+        run: |
+          docker build -t nestjs-health ./app
+
+      - name: Tag Image
+        run: |
+          docker tag nestjs-health:latest ${{ steps.login-ecr.outputs.registry }}/nestjs-app:latest
+
+      - name: Push Image
+        run: |
+          docker push ${{ steps.login-ecr.outputs.registry }}/nestjs-app:latest
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Init
+        run: terraform init
+        working-directory: terraform
+
+      - name: Terraform Apply
+        run: terraform apply -auto-approve -var="image_url=${{ steps.login-ecr.outputs.registry }}/nestjs-app:latest"
+        working-directory: terraform
