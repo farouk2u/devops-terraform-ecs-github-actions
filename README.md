@@ -24,7 +24,14 @@
 
 ## Description
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+DevOps-focused sample project that combines a simple [Nest](https://github.com/nestjs/nest) REST API with:
+
+- Containerization using Docker
+- Infrastructure as Code using Terraform
+- Deployment to AWS ECS Fargate
+- CI/CD automation via GitHub Actions (build → push → deploy)
+
+Use this repository to demonstrate end-to-end DevOps skills: from application code to cloud infrastructure and automated delivery.
 
 ## Installation
 
@@ -101,12 +108,3 @@ $ pnpm run test:cov
 
 Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
 
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://kamilmysliwiec.com)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](LICENSE).
